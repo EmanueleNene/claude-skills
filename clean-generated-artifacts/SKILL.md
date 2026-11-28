@@ -28,6 +28,8 @@ Read project instructions, ignore rules, build/test configuration, generation co
 
 Preserve cited evidence in a durable location before proposing deletion.
 
+In the Hygro3D_Emma_GIT repo (or any of its worktrees), also apply **Hygro3D runs and worktrees** below.
+
 Complete this step when every delete rule has a project or command-level rationale and every cited artifact is protected.
 
 ### 2. Scan explicit scopes
@@ -77,6 +79,33 @@ Complete this step when the manifest records every deletion, refusal, changed fi
 ### 5. Verify
 
 Run focused status and existence checks. Confirm protected paths and evidence remain available and only approved entries disappeared. Record totals and pending review items in the delivery ledger.
+
+## Hygro3D runs and worktrees
+
+Hard rules, on every scan in this repo:
+
+- `*.obj` files are irreplaceable ANSYS objects. Pass `--protect-glob "*.obj" --protect-glob "*.obj.*"
+  --protect-glob "*obj_originals/*" --protect-glob "*obj_backup*/*"` on every scan (`*` also matches `/`,
+  so the globs hold at any depth; ticket folders keep their own `obj_backup/`). Never run `git clean`.
+- Pass `--protect-glob "*.exe"`: this keeps the root `ansys.exe`, `ansys_production_candidate.exe`,
+  `ansys_prod_backup_*.exe` and `ansys_bench_*.exe`.
+- The manifest and apply gate above stay the only way to delete: list first, delete after the user's yes.
+
+Inventory these three kinds:
+
+1. **Stale run folders**: `work/ticket-*/**/runs/**` (runs also sit in study subfolders) of CLOSED tickets
+   (`ticket-state` skill), or of jobs killed mid-run (`eta` skill: `killed/stopped`, no `ANSYS RUN COMPLETED`).
+   Large ANSYS scratch in run folders is `delete`: `*.rst`, `*.esav`, `*.osav`, `*.full`, `*.emat`, `*.db`,
+   `*.rdb`, `*.page`, `*.lock`, `*.r0*`. Keep (`--protect`) every file a ticket README, LaTeX source or
+   results table cites, the `.out`, `history.csv`, `exe_md5.txt`, `hyg_env.txt` and PNGs a README links.
+2. **Stale worktrees** of merged or closed tickets: list each from `git worktree list` with its branch and
+   ticket state, and `git -C <worktree> status --short --ignored` (removal deletes untracked and ignored
+   folders such as `latex-tickets/`). A detached-HEAD or dirty worktree is `review`. Removal goes outside
+   the manifest, after the user's yes per worktree, through Herdr only:
+   `herdr worktree remove --workspace <id>` (id from `herdr worktree list`), never `git worktree remove`.
+3. **Superseded figures**: an older PNG whose newer version replaced it (same plot, newer name or date, the
+   README links the newer one). Mark `review` with the replacing file named in the reason; a figure the
+   README or LaTeX still links stays `keep`.
 
 ## Completion check
 
