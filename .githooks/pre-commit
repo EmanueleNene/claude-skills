@@ -1,0 +1,23 @@
+#!/bin/sh
+# Skills repo guard: no bytecode, no control bytes in scripts/docs, every --self-test green.
+fail=0
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+bytecode=$(printf '%s\n' "$staged" | grep -E '\.pyc$|__pycache__/')
+if [ -n "$bytecode" ]; then
+  echo "pre-commit: bytecode staged:"; echo "$bytecode"; fail=1
+fi
+
+# Control bytes except tab, LF, CR (catches a heredoc turning \b into 0x08).
+ctrl=$(printf '[\001-\010\013\014\016-\037]')
+for f in $(printf '%s\n' "$staged" | grep -E '\.(py|md|sh)$'); do
+  if git show ":$f" | LC_ALL=C grep -q "$ctrl"; then
+    echo "pre-commit: control byte in $f"; fail=1
+  fi
+done
+
+for s in $(grep -l -e '--self-test' */scripts/*.py 2>/dev/null); do
+  python "$s" --self-test >/dev/null 2>&1 || { echo "pre-commit: self-test failed: $s"; fail=1; }
+done
+
+exit $fail
