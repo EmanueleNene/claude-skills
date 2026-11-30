@@ -2,7 +2,7 @@
 name: status
 user-invocable: true
 disable-model-invocation: false
-description: "Give a brief snapshot of the immediate work: what we are doing now, what is running, blockers, and the next action. Use for /status or questions such as 'what is running?' and 'where are we right now?'. For a full-chat or branch-level recap of progress and reasoning, use report-it instead. Not for standalone Git status queries or system-health investigations."
+description: "Give a brief snapshot of the immediate work: what we are doing now, what is running, blockers, and the next action. Use for /status or questions such as 'what is running?' and 'where are we right now?'. For ANSYS job progress or ETA, use eta. For a full-chat or branch-level recap of progress and reasoning, use report-it instead. Not for standalone Git status queries or system-health investigations."
 ---
 
 # Status

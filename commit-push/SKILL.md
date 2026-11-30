@@ -50,7 +50,7 @@ Done when a reader can understand the change immediately, and every sentence add
 
 ## 4. Stage and commit exactly that scope
 
-Stage explicit paths or selected hunks. If unrelated changes are already staged, isolate the intended index without losing the user's staged state; ask if that cannot be done confidently. Never use blanket staging to bypass selection.
+Re-run `git status --short` and `git log -1 --oneline` right before staging: another session may have committed or staged since step 1. Stage explicit paths or selected hunks. If unrelated changes are already staged, isolate the intended index without losing the user's staged state; ask if that cannot be done confidently. Never use blanket staging to bypass selection.
 
 Inspect the complete staged diff and file list against the agreed scope. Preserve line endings and modes. Create the commit using safe quoting or a temporary message file; let hooks run. If hooks fail or change files, inspect the result and rerun affected checks before retrying. Keep user-authored commits intact; do not amend or rewrite history without authorization.
 
