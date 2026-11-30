@@ -11,6 +11,8 @@ This overrides every "ask", "confirm" and "stop for a decision" point in `commit
 
 The only stops: a merge conflict, a failing required check, or a push the server refuses. Then report and end.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `github_workflow.md` in it (it may sit in a subfolder) before anything else; those rules win over this skill.
+
 ## Steps
 
 1. **Scope and validate.** Scope as in `commit-push` step 1, including commits already ahead on the branch.

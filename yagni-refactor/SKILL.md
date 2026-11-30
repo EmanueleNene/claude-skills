@@ -7,6 +7,8 @@ description: "Restructure existing code with YAGNI discipline while preserving b
 
 Refactor for the next concrete change, not an imagined future. Prefer deletion, locality, and deep modules over additional layers, and apply code simplification to ensure maximum clarity and maintainability.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `working_principles.md`, `naming_convention.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## Routing
 
 - `/yagni-refactor`, `/refactor`, "refactor this code", and requests for structural changes select this skill.

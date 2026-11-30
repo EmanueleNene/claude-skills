@@ -8,6 +8,8 @@ argument-hint: "[problem description, discussion topic, or existing issue URL]"
 
 Capture one actionable issue in GitHub and in the current project's local ticket notes. The ticket must stand on its own for a fresh session that has never read this conversation.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `github_workflow.md`, `ticket_work.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## 1. Recover intent and repository conventions
 
 Use `$ARGUMENTS` as the user's supplied description or pointer. Combine it with relevant conversation context; a later correction takes precedence over an earlier proposal. If no arguments are supplied, use the problem just discussed. If neither identifies a problem, ask for the problem description before drafting.

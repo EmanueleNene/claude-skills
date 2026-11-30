@@ -7,6 +7,8 @@ description: Orchestrate technical change delivery from evidence to presentation
 
 Run a stage-gated evidence chain. Each stage writes a durable artifact that becomes the next stage's input.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, read its `README.md` (none: list the folder) and every file there that bears on this task before anything else; those rules win over this skill.
+
 ## Pipeline
 
 ```text

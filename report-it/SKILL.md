@@ -9,6 +9,8 @@ description: "Summarize the bigger picture across the current chat or branch: pr
 
 Pause new task actions and summarize the broader work in chat using the conversation and evidence already gathered. Cover the full chat or branch, as requested, rather than just the latest step. State the scope and any gaps in available history; do not imply that unseen branch work was reviewed. Leave running jobs alone unless the user asks to stop them. This is a big-picture recap, not a new investigation or a file-generation workflow.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `cognitive_reduction.md`, `table_conventions.md`, `metrics.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 When the work is tracked in GitHub issues, check the tickets relevant to the chat or branch using available read-only GitHub tools or CLI access. Summarize their current state, key decisions, blockers, and remaining scope, citing issue numbers or links. Keep the check scoped to this work rather than auditing the repository backlog. Distinguish ticket claims from verified implementation or test evidence. If access is unavailable, say the ticket state is unverified. Do not modify tickets.
 
 Use short bullets in plain language:

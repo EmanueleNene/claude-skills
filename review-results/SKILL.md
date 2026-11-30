@@ -8,6 +8,8 @@ description: "Critically review the results of the last run: simulations, sweeps
 Act as a **skeptical reviewer**: the results are guilty until the evidence clears them. Read the actual outputs,
 connect the dots, and say what the numbers do and do not support.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `cognitive_reduction.md`, `table_conventions.md`, `metrics.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## 1. Inventory
 
 List exactly what is under review, read from the files, not assumed:

@@ -7,6 +7,8 @@ description: Run deep, evidence-driven root-cause investigations and produce str
 
 Perform a disciplined, evidence-driven investigation and deliver either a fast inline diagnostic or a durable Markdown report. Adapt the evidence-gathering method to the subject while keeping facts, inferences, hypotheses, and unknowns strictly distinct.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, read its `README.md` (none: list the folder) and every file there that bears on this task before anything else; those rules win over this skill.
+
 ## Investigation Depth Dial
 
 Select the investigation depth based on scope, impact, and user intent:

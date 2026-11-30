@@ -14,6 +14,8 @@ Turn the latest topic in the conversation into one self-contained HTML page. The
 /html-explain-it <topic> --out <path>   # custom path
 ```
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `cognitive_reduction.md`, `design_system.md`, `table_conventions.md`, `plotting_conventions.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## 1. Extract the topic
 
 Use the explicit `<topic>` if one was given. Otherwise take the most recent substantive problem, bug, concept, or brainstorm. Don't ask the user for clarification. Pull out:

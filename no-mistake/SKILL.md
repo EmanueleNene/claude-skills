@@ -16,6 +16,8 @@ One gate, four reviewers on the same diff, one merged result. The reviewers run 
 
 Lean's two skills can contradict (simplify extracts a helper, yagni deletes it); the reviewer resolves that itself, deletion first. No reviewer edits. They **propose**, the parent **edits once**.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, read its `README.md` (none: list the folder), `working_principles.md`, and every file there that bears on this diff before anything else; those rules win over this skill, and every reviewer prompt includes them.
+
 ## 1. Fix the target
 
 Resolve the diff: user-given paths or range, else uncommitted work (`git diff`, staged changes, and untracked files), else the last commit. List files and line ranges.

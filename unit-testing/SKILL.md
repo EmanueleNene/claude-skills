@@ -7,6 +7,8 @@ description: Unit-test existing behavior at stable interfaces. Use when the user
 
 Create the smallest test set that detects meaningful behavioral regressions. Test contracts through stable interfaces rather than mirroring implementation.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `working_principles.md`, `naming_convention.md`, `temporary_python_functions.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## 1. Find the contract
 
 Read the relevant implementation, callers, existing tests, and repository test conventions. Identify:

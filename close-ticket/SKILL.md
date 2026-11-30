@@ -8,6 +8,8 @@ description: "Close a ticket in any repo: update the ticket, commit, push, merge
 A **ticket** is issue #N plus its branch, and the repo's local ticket notes if it keeps any.
 The repo's own rules win over this skill: read them first (`docs/WORKFLOW.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `AGENTS.md`).
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `github_workflow.md`, `ticket_work.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## Steps
 
 1. **Rules.** From the repo docs note: branch naming, merge style, commit format, where ticket notes live

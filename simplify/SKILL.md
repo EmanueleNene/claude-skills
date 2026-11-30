@@ -8,6 +8,8 @@ disable-model-invocation: false
 
 Reduce the cognitive workload needed to read code: fewer facts to keep in mind, fewer jumps to understand a flow, and clearer domain intent. Preserve or improve understanding while strictly preserving functionality and project conventions. Fewer lines, tokens, variables, or functions are not success criteria. Focus on recently modified or targeted code lines.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `working_principles.md`, `naming_convention.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## Routing
 
 - `/simplify`, "simplify this code", "make this easier to read", and an otherwise unspecified "clean up this code" select this skill.

@@ -7,6 +7,8 @@ description: "Quick mid-work review of a diff on Agy (Gemini Hydrogen), sparing 
 
 A fast look while the work is still moving. **Agy** (`gemini-4-hydrogen-high`) does the review so it spends Gemini quota, not Claude usage; the parent only relays, previews, and applies. Nothing touches the files until the user says go. For the full end-of-work gate and shipping, the user runs `/no-mistake`.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, read its `README.md` (none: list the folder), `working_principles.md`, and every file there that bears on this diff before anything else; those rules win over this skill, and every reviewer prompt includes them.
+
 ## 1. Fix the target
 
 User-given paths or range, else uncommitted work (`git diff HEAD` plus untracked files), else the last commit.

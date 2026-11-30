@@ -7,6 +7,8 @@ description: "Commit and push scoped changes with concise, informative commit me
 
 Finish the intended work on the current branch. Accept the caller's objective, selected changes, review baseline, validation evidence, and destination. Invocation by the user authorizes commit and push; a handoff from another skill carries only authorization already given. Without that authorization, prepare the file selection and message before asking to publish.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `github_workflow.md` in it (it may sit in a subfolder) before anything else; those rules win over this skill.
+
 ## 1. Establish scope and destination
 
 Read applicable repository and user instructions for commit format, attribution, checks, and branch rules. Inspect `git status --short --branch`, staged and unstaged diffs, untracked file contents, and recent commit subjects. Identify the current branch, remote push URL, upstream, and any commits already ahead of the destination.

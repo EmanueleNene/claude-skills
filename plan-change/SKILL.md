@@ -7,6 +7,8 @@ description: Convert investigation evidence, a specification, or a concrete chan
 
 Turn evidence into an implementation contract. Plan the work without performing it.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, read its `README.md` (none: list the folder) and every file there that bears on this task before anything else; those rules win over this skill.
+
 ## Inputs
 
 Establish from the caller, workspace, and available artifacts:

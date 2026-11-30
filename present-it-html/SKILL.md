@@ -7,6 +7,8 @@ description: Present code, data, or a concept as a standalone offline HTML page 
 
 Make the reader *see* it: every section leads with a picture, and prose explains the picture.
 
+**Project rules first.** If the repo has a `PROJECT-MANAGEMENT/` folder, find and read `cognitive_reduction.md`, `design_system.md`, `table_conventions.md`, `plotting_conventions.md` in it (they may sit in subfolders) before anything else; those rules win over this skill.
+
 ## Branches
 
 - **Explanation** (default): one question about code, data, or a concept — a mechanism, a cause, a result.
