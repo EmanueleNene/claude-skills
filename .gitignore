@@ -25,3 +25,6 @@ writing-great-skills
 
 # Claude app synced skills (auto-managed)
 synced/
+
+# Python bytecode
+__pycache__/
