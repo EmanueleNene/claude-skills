@@ -60,6 +60,8 @@ For each ordered step specify:
 
 Put tests or instrumentation before the production change when they can expose the failure first. Keep steps independently reviewable.
 
+Use `python-to-fortran` for new or changed numerical algorithms destined for Fortran.
+
 ### 5. Build the validation ladder
 
 Choose risk-appropriate checks, ordered from narrowest to broadest:
@@ -67,10 +69,9 @@ Choose risk-appropriate checks, ordered from narrowest to broadest:
 1. static, format, schema, or compile checks;
 2. smallest focused test or reproducer;
 3. integration or system validation;
-4. regression, compatibility, performance, security, numerical, or operational checks as applicable;
-5. final review against the baseline and this plan.
+4. regression, compatibility, performance, security, numerical, or operational checks as applicable.
 
-Name expected results and evidence paths. Define tolerances, units, baselines, or service-level thresholds whenever correctness depends on them.
+**Pre-register** each expected result, tolerance, and evidence path here before implementation. Include units, baselines, or service-level thresholds when they define success. For costly checks, list the estimated runtime and the exact Git paths the check depends on alongside the command so `prove-it` can assess reuse. Leave `Got`, `Commit`, and `Status` empty for `prove-it` to fill. Put final review in the review handoff.
 
 ### 6. Publish
 
@@ -103,7 +104,8 @@ Use this structure and omit empty sections:
 - Rollback/containment:
 
 ## Validation ladder
-| Order | Command or check | Expected result | Evidence path |
+| Order | Command or check | Expected result | Evidence path | Got | Commit | Status |
+|---|---|---|---|---|---|---|
 
 ## Risks and rollback
 ## Cleanup preservation list
@@ -119,4 +121,4 @@ Use this structure and omit empty sections:
 - Baseline and plan path are ready for review.
 - Unresolved decisions are visible blockers rather than hidden assumptions.
 
-Return the plan path, baseline, first step, validation ladder, preservation list, and blockers.
+Return the plan path, baseline, first step, validation ladder, preservation list, and blockers. Next stage: build the steps, then run the proof table with `prove-it`.

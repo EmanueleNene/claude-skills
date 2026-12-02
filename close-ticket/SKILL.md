@@ -24,11 +24,16 @@ The repo's own rules win over this skill: read them first (`docs/WORKFLOW.md`, `
 4. **Ticket notes**, if the repo keeps them: append a dated section with what changed, commands run,
    key numbers before -> after, what is left. Done when someone could redo the work from it.
 5. **Issue comment** (`gh issue comment N` on GitHub): what changed (commits), commands run, metrics that moved,
-   what was not run or not checked. Done when the comment has all four.
+   what was not run or not checked. When the plan holds a proof table, use its rows for the commands and metrics.
+   Done when the comment has all four and the table identifies the code each reported result came from.
 6. **Merge.** `git switch <default> && git pull`, then the repo's merge style, else
    `git merge --no-ff <branch> -m "Merge #N: <issue title>" -m "Closes #N"`; `git push`; `git branch -d <branch>`.
    Use `Refs #N` instead of `Closes #N` when the issue stays open. If the repo merges via pull requests,
    open the PR (`gh pr create`, body says `Closes #N`) and stop there unless the user said to merge it.
-7. **Verify.** `git status -sb` shows the default branch in sync with origin; the issue reads `CLOSED`
-   (GitHub can lag a few seconds: check again before reporting). Done when both hold.
+7. **Verify.** Confirm the default branch is in sync with origin and the issue has the intended state
+   (recheck if GitHub is still updating). With a proof table, run `prove-it` in live verification on a detached
+   worktree at the pushed default commit. Use the existing evidence and keep the result table and new evidence
+   outside the default checkout. Lead with `NOT PROVEN` if any checks failed, remain blocked, or the reported
+   code state differs from the pushed commit.
+   Done when the branch and issue states are verified and the report gives the proof verdict for that commit.
 8. **Report** in plain words: commits merged, issue link, what is left, and any risk.

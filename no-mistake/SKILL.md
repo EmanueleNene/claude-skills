@@ -26,7 +26,7 @@ Done when the target is a concrete file/line list. Empty diff: stop and say so.
 
 ## 2. Baseline
 
-Find the smallest validation command (tests, build, convergence check). Run it before any edit.
+Before any code edit, run `prove-it` for review on the full proof table if the plan has one. Use its first line as the result and count `NOT PROVEN` as red. Keep the table for comparing individual rows after fixes. Without a proof table, run the smallest validation command.
 
 Done when the baseline result is recorded. A red baseline is reported, not fixed here; continue review but mark it.
 
@@ -94,17 +94,19 @@ Done when every finding is marked applied, rejected (with reason), or escalated.
 
 ## 5. Apply once, then prove
 
-Apply the accepted list in one pass, smallest edits first. Rerun the step 2 command.
+Apply the accepted list in one pass, smallest edits first. If anything changed, rerun the step 2 validation.
 
-Done when the validation matches or beats the baseline. If it regressed, revert the edit that caused it and mark that finding **reverted**.
+Compare with the result before the edits, row by row for a proof table. Revert any edit that caused a demonstrated regression, mark the finding **reverted**, and refresh validation after the revert. A deferred proof row stays blocked for shipping.
+
+Done when the final validation result and any reverts are recorded.
 
 ## 6. Codex recheck, once
 
-Skip if step 5 applied nothing. Otherwise rerun Codex in the foreground with `--scope working-tree` (falling back to the step 3 stand-in on the working-tree diff of the target paths (reading untracked target files in full) if Codex did not run or fails here), whatever the step 3 flags were: the step 5 fixes are uncommitted, and `--base` reviews only committed history. Drop findings outside both the target and the step 5 edits. Merge the rest with the step 4 rules, apply, and rerun the step 2 command; revert any edit that regresses validation and mark that finding **reverted**. A stand-in gets the step 3 contract, and an Agy stand-in is bracketed by a fresh fingerprint check.
+Skip if step 5 applied nothing. Otherwise rerun Codex in the foreground with `--scope working-tree` (falling back to the step 3 stand-in on the working-tree diff of the target paths (reading untracked target files in full) if Codex did not run or fails here), whatever the step 3 flags were: the step 5 fixes are uncommitted, and `--base` reviews only committed history. Drop findings outside both the target and the step 5 edits. Merge the rest with the step 4 rules, then apply and validate as in step 5. A stand-in gets the step 3 contract, and an Agy stand-in is bracketed by a fresh fingerprint check.
 
 One round only. Accepted recheck findings you do not apply go to the report as **Open**; ones the step 4 rules reject go under **Rejected** with the reason. No third Codex run.
 
-Done when the recheck findings are applied, rejected, or listed as open, and validation still matches or beats the baseline.
+Done when the recheck findings are applied, rejected, reverted, or listed as open and the final validation is recorded.
 
 ## 7. Report
 
@@ -145,7 +147,7 @@ The user typing `/no-mistake` (or asking for no-mistake in their own words) auth
 
 **Green** means all of these hold:
 
-- Baseline was not red, and final validation matches or beats it (no validation command at all is allowed; say so in the report).
+- For a proof table, the baseline and final verdicts both read `PROVEN`. For other validation, the baseline passed and the final result matches or beats it. If the repo has no check, say so in the report.
 - Nothing was escalated in step 4 or step 6.
 - Every verified `BUG` is fixed: none left **Open** or **reverted**.
 - The adversary's verdict is `approve`, or each of its findings was fixed or rejected with a reason.
@@ -157,6 +159,6 @@ Green, in order:
 
 1. **Find the ticket**, before anything is pushed: user-given `#N`, else a branch name of exactly `N-slug`, `issue-N`, or `<prefix>/N-slug`, else a `Refs #N` / `Closes #N` in the commits ahead of the default branch. Confirm with `gh issue view N --json state,title` that it is `OPEN` and its title fits the work. None found, more than one candidate, or any doubt: carry on with no ticket.
 2. **Commit and push**: invoke `commit-push` with the objective, `#N` for a `Refs #N` trailer when found, the exact reviewed scope (step 1 files plus step 5-6 fixes), final validation evidence, and the **Not checked** list. Authorization comes from this invocation. On the default branch of a repo that merges by pull request, stop instead: a direct push would bypass review. No ticket: stop after the push and say the ticket was not identified.
-3. **Close the ticket**: invoke `close-ticket` for `#N`. Tell it the code already passed `no-mistake` (skip its `/simplify`), what was committed, the validation evidence, and the **Not checked** list for the issue comment. Its own rules decide the merge; a repo that merges by pull request stops at the opened PR. Already on the default branch, there is nothing to merge: tell it to commit and push its ticket-notes update, post the issue comment, then `gh issue close N`.
+3. **Close the ticket**: invoke `close-ticket` for `#N`. Tell it the code already passed `no-mistake` (skip its `/simplify`), what was committed, the proof-table location and validation evidence, and the **Not checked** list for the issue comment. Its own rules decide the merge; a repo that merges by pull request stops at the opened PR. Already on the default branch, there is nothing to merge: tell it to commit and push its ticket-notes update, post the issue comment, then `gh issue close N` and verify the pushed default commit in its step 7.
 
 Done when the commit is on the remote and the ticket reads `CLOSED` (or the PR is open), or the run stopped at a named blocker. Append one short line per stage that ran (`Commit: <hash> <subject>`, `Pushed: <branch>`, `Ticket: #N closed` or the PR link), then the blocker if any, under the step 7 report.
