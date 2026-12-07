@@ -28,13 +28,13 @@ Run from the repo root. **Codex** first, on the Astra slug from the local catalo
 ```bash
 ASTRA=$(grep -io '"slug": *"[^"]*astra[^"]*"' ~/.codex/models_cache.json | head -1 | cut -d'"' -f4)
 OUT=$(mktemp)
-timeout 20m codex exec ${ASTRA:+-m "$ASTRA"} -c model_reasoning_effort=medium -s read-only --ephemeral -o "$OUT" "<prompt>" && cat "$OUT"
+timeout 20m codex exec ${ASTRA:+-m "$ASTRA"} -c model_reasoning_effort=medium -s read-only --ephemeral -o "$OUT" "<prompt>" </dev/null && cat "$OUT"
 ```
 
 Without `codex`, or when it fails (nonzero exit, empty output), run **Agy** with the same prompt (the timeout turns a stalled run into a failure):
 
 ```bash
-agy -p "<prompt>" --model gemini-4-carbon-medium --print-timeout 20m
+agy -p "<prompt>" --model gemini-4-carbon-medium --print-timeout 20m </dev/null
 ```
 
 Without either, or when both fail, a `haiku` subagent (`model: haiku`) runs the same prompt. Name the engine that ran, and why any fallback happened, in the preview.

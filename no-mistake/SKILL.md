@@ -47,7 +47,7 @@ Then start all four reviewers (or their stand-ins) in one message, each in the b
 **Agy runs.** Each Agy reviewer is one `Bash` call (`run_in_background: true`) from the repo root; the timeout turns a stalled run into a failure, which triggers the fallback:
 
 ```bash
-agy -p "<prompt>" --model gemini-4-hydrogen-high --print-timeout 20m
+agy -p "<prompt>" --model gemini-4-hydrogen-high --print-timeout 20m </dev/null
 ```
 
 Agy cannot load Claude skills by name: for a skill lens, the prompt tells the reviewer (Agy, or its `sonnet` fallback) to read `~/.claude/skills/<skill>/SKILL.md` and use only its review criteria on the step 1 diff (for `Correct`, also check correctness bugs, safety/security flaws, and missing tests as `BUG`s). It skips the skill's process: no fixed-point or spec questions, no subagents, no other skills, no questions to the user. Keep `--mode plan` (it writes a plan file instead of answering) and `--dangerously-skip-permissions` off the command. Retake the fingerprint before launching any fallback for a failed run, and again when all runs finish; if it changed, a reviewer edited something: stop and show the user `git status` and `git diff HEAD` (do not revert: the target may hold uncommitted user work).
