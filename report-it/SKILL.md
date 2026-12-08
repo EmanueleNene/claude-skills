@@ -2,7 +2,7 @@
 name: report-it
 user-invocable: true
 disable-model-invocation: false
-description: "Summarize the bigger picture across the current chat or branch: problem, overall progress, approach, reasoning, blockers, and remaining work. Use for /report-it or requests for a full recap or overall progress report. For the immediate step or what is running right now, use status instead. Not for new investigations, simulation-results analysis, or standalone report documents."
+description: "Summarize the bigger picture across the current chat or branch: problem, overall progress, approach, reasoning, blockers, and remaining work. Use for /report-it or requests for a full recap or overall progress report. For the immediate step or what is running right now, use work-status instead. Not for new investigations, simulation-results analysis, or standalone report documents."
 ---
 
 # /report-it

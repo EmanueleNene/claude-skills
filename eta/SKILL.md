@@ -1,6 +1,6 @@
 ---
 name: eta
-description: "Report which ANSYS solver jobs run on this machine, how far each is, and when it and its sweep finish. Use when the user asks 'ETA?', 'when does the run/sweep finish', 'how long left', or 'which ANSYS jobs are running'. Or when another skill needs live job state. For the work in this chat, use status."
+description: "Report which ANSYS solver jobs run on this machine, how far each is, and when it and its sweep finish. Use when the user asks 'ETA?', 'when does the run/sweep finish', 'how long left', or 'which ANSYS jobs are running'. Or when another skill needs live job state. For the work in this chat, use work-status."
 ---
 
 # ETA
