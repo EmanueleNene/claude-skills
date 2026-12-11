@@ -22,37 +22,42 @@ Complete when the problem, intended outcome, repository, and local ticket conven
 
 ## 2. Draft a self-contained ticket
 
-Follow the repository's issue template. Otherwise use the structure below, omitting sections that do not apply:
+Follow the repository's issue template. Otherwise use the structure below, omitting sections that do not apply. The problem and its cause come before any fix:
 
 ```markdown
-# <concise, outcome-oriented title>
+# <title naming the problem, not the fix>
 
 ## Problem
-<Current behavior, affected users or workflow, and why it matters.>
+<What is wrong: observed vs expected, with numbers and units. Where it shows: file:line, test, run, or output path.>
 
-## Evidence and reproduction
-<Relevant file paths, symbols, commands, observed output, or source links.>
+## Cause / physics
+<The mechanism in 2-5 sentences, with the governing equation when it helps (e.g. `A = A0/λ`). Label each claim verified or suspected.>
 
-## Desired outcome
-<Observable behavior after the work is complete.>
+## Variables
+| Symbol | Meaning | Unit | Where in code |
+|--------|---------|------|---------------|
+| <only when the ticket uses symbols> | | | `file:line` `name` |
 
-## Scope and constraints
-<Included work, explicit non-goals, compatibility requirements, agreed decisions.>
+## Fix
+1. <One concrete change per step: file, routine, what changes.>
+Non-goals: <one line>.
 
-## Acceptance criteria
-- [ ] <Observable result that can be checked.>
+## Done when
+- [ ] <Measurable check: bench passes, outputs byte-identical, error below a stated bound.>
 
-## Suggested approach
-<Agreed direction or clearly labeled proposal; relevant code entry points.>
-
-## Validation
-<Relevant checks and expected outcomes; identify checks still to be determined.>
-
-## Open questions and dependencies
-<Unresolved decisions, unknowns, and linked prerequisite issues.>
+## Open questions
+<Unresolved decisions, unknowns, linked prerequisite issues.>
 ```
 
-Use concrete acceptance criteria, not a checklist of vague activities. Preserve enough evidence and rationale to avoid repeating the conversation. Include only task-relevant material suitable for the repository's audience; redact secrets and personal information. Do not invent reproduction steps, test results, root causes, or links.
+Write brief and precise:
+- Every sentence names something concrete: a `file:line`, a number with its unit, a symbol, or a command. Cut sentences that do not.
+- Aim for a body under about 40 lines; the evidence goes inside **Problem**, not a separate section.
+- Label a claim `verified` only when a command, test, or file read in this session showed it; facts taken from the conversation are `reported`, guesses are `suspected`.
+- **Variables** lists only symbols that **Cause** or **Fix** use; an unknown unit or location is `?`.
+- **Done when** checks the fix (outputs, benches, numbers), not the ticket itself.
+- Sections the project rules require (for example "Solver settings used") go after **Done when**.
+
+Redact secrets and personal information. Do not invent reproduction steps, test results, root causes, or links.
 
 Default to one issue. If the requested outcome needs multiple independently deliverable tickets, explain the proposed split and resolve scope before publishing several. When splitting is requested, prefer small end-to-end outcomes and record dependencies explicitly.
 
@@ -76,6 +81,6 @@ Ticket creation does not include implementation, branch creation, commits, pushe
 
 ## 4. Verify and hand off
 
-Read the saved local file and, when published, fetch the GitHub issue to verify repository, title, body, number, and URL. Confirm that both artifacts describe the same scope and acceptance criteria.
+Read the saved local file and, when published, fetch the GitHub issue to verify repository, title, body, number, and URL. Confirm that both artifacts describe the same problem, fix, and **Done when** checks.
 
 Return the GitHub issue link, local ticket path, and any unresolved questions or publication blocker. For draft-only work, clearly report that publication is pending.
